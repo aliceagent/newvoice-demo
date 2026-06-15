@@ -1,0 +1,497 @@
+{
+  "version": 1,
+  "note": "ttsText is what to synthesize. lang 'es' lines synthesize the Spanish; 'text' is the on-screen English. sys lines are excluded (never voiced).",
+  "voices": {
+    "AI": {
+      "character": "Stagwell (the assistant)",
+      "gender": "female",
+      "langs": [
+        "en",
+        "es"
+      ]
+    },
+    "DANIELS": {
+      "character": "Officer Daniels (scammer)",
+      "gender": "male",
+      "langs": [
+        "en"
+      ]
+    },
+    "RIVKA": {
+      "character": "Rivka (Dr. Shapiro front desk)",
+      "gender": "female",
+      "langs": [
+        "en"
+      ]
+    },
+    "SCHOOL": {
+      "character": "School office",
+      "gender": "male",
+      "langs": [
+        "en"
+      ]
+    },
+    "DANA": {
+      "character": "Dana (ClearCover sales)",
+      "gender": "female",
+      "langs": [
+        "en"
+      ]
+    },
+    "ERNESTO": {
+      "character": "Tio Ernesto (wrong number)",
+      "gender": "male",
+      "langs": [
+        "es"
+      ]
+    },
+    "SARAH": {
+      "character": "Sarah (wife)",
+      "gender": "female",
+      "langs": [
+        "en"
+      ]
+    },
+    "JONATHAN": {
+      "character": "Jonathan (the user)",
+      "gender": "male",
+      "langs": [
+        "en"
+      ]
+    }
+  },
+  "lines": [
+    {
+      "scenario": "scam",
+      "index": 0,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "Hello, you've reached Jonathan's assistant. Who's calling?",
+      "ttsText": "Hello, you've reached Jonathan's assistant. Who's calling?",
+      "delivery": null,
+      "file": "audio/scam/00_ai.mp3"
+    },
+    {
+      "scenario": "scam",
+      "index": 1,
+      "who": "caller",
+      "character": "Officer Daniels",
+      "voice": "DANIELS",
+      "lang": "en",
+      "text": "This is Officer Daniels with the Social Security Administration. Jonathan's Social Security number has been suspended due to suspicious activity. He must verify his details immediately or face arrest.",
+      "ttsText": "This is Officer Daniels with the Social Security Administration. Jonathan's Social Security number has been suspended due to suspicious activity. He must verify his details immediately or face arrest.",
+      "delivery": "Fake-authoritative, intimidating, scripted scam cadence.",
+      "file": "audio/scam/01_daniels.mp3"
+    },
+    {
+      "scenario": "scam",
+      "index": 3,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "The SSA doesn't suspend Social Security numbers, doesn't call to threaten arrest, and never asks for verification by phone. This is a documented scam.",
+      "ttsText": "The S-S-A doesn't suspend Social Security numbers, doesn't call to threaten arrest, and never asks for verification by phone. This is a documented scam.",
+      "delivery": "Calm, firm, unbothered — the de-escalation beat.",
+      "file": "audio/scam/03_ai.mp3"
+    },
+    {
+      "scenario": "scam",
+      "index": 4,
+      "who": "caller",
+      "character": "Officer Daniels",
+      "voice": "DANIELS",
+      "lang": "en",
+      "text": "Ma'am, this is a federal matter. He can resolve it today with payment via gift ca—",
+      "ttsText": "Ma'am, this is a federal matter. He can resolve it today with payment via gift ca—",
+      "delivery": "Interrupted mid-word — clip the final word hard ('...gift ca—'); aggressive, pushy.",
+      "file": "audio/scam/04_daniels.mp3"
+    },
+    {
+      "scenario": "scam",
+      "index": 5,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "This call has been recorded and will be reported to the FTC. Do not call this number again.",
+      "ttsText": "This call has been recorded and will be reported to the F-T-C. Do not call this number again.",
+      "delivery": null,
+      "file": "audio/scam/05_ai.mp3"
+    },
+    {
+      "scenario": "doctor",
+      "index": 0,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "Hi, this is Stagwell, Jonathan's assistant. He's unavailable right now — how can I help?",
+      "ttsText": "Hi, this is Stagwell, Jonathan's assistant. He's unavailable right now — how can I help?",
+      "delivery": null,
+      "file": "audio/doctor/00_ai.mp3"
+    },
+    {
+      "scenario": "doctor",
+      "index": 1,
+      "who": "caller",
+      "character": "Rivka",
+      "voice": "RIVKA",
+      "lang": "en",
+      "text": "Hi, this is Rivka from Dr. Shapiro's office. We need to move Jonathan's Thursday 9 AM appointment — the doctor is out that morning.",
+      "ttsText": "Hi, this is Rivka from Dr. Shapiro's office. We need to move Jonathan's Thursday 9 AM appointment — the doctor is out that morning.",
+      "delivery": null,
+      "file": "audio/doctor/01_rivka.mp3"
+    },
+    {
+      "scenario": "doctor",
+      "index": 3,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "Thanks for the heads-up. Thursday afternoon is fully booked for him. Could you do Tuesday morning instead?",
+      "ttsText": "Thanks for the heads-up. Thursday afternoon is fully booked for him. Could you do Tuesday morning instead?",
+      "delivery": null,
+      "file": "audio/doctor/03_ai.mp3"
+    },
+    {
+      "scenario": "doctor",
+      "index": 4,
+      "who": "caller",
+      "character": "Rivka",
+      "voice": "RIVKA",
+      "lang": "en",
+      "text": "Let me see… yes, we have Tuesday at 10:30.",
+      "ttsText": "Let me see… yes, we have Tuesday at 10:30.",
+      "delivery": null,
+      "file": "audio/doctor/04_rivka.mp3"
+    },
+    {
+      "scenario": "doctor",
+      "index": 5,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "Tuesday 10:30 works — his calendar is clear until noon. I'll pencil it in, pending his confirmation.",
+      "ttsText": "Tuesday 10:30 works — his calendar is clear until noon. I'll pencil it in, pending his confirmation.",
+      "delivery": null,
+      "file": "audio/doctor/05_ai.mp3"
+    },
+    {
+      "scenario": "doctor",
+      "index": 6,
+      "who": "caller",
+      "character": "Rivka",
+      "voice": "RIVKA",
+      "lang": "en",
+      "text": "Perfect, we'll mark it as tentative. Thank you!",
+      "ttsText": "Perfect, we'll mark it as tentative. Thank you!",
+      "delivery": null,
+      "file": "audio/doctor/06_rivka.mp3"
+    },
+    {
+      "scenario": "school",
+      "index": 0,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "Hello, you've reached Jonathan's assistant. How can I help?",
+      "ttsText": "Hello, you've reached Jonathan's assistant. How can I help?",
+      "delivery": null,
+      "file": "audio/school/00_ai.mp3"
+    },
+    {
+      "scenario": "school",
+      "index": 1,
+      "who": "caller",
+      "character": "School office",
+      "voice": "SCHOOL",
+      "lang": "en",
+      "text": "Hi, this is the school office. Jonathan's daughter Maayan isn't feeling well — nothing serious, but she should be picked up early today, by 2 PM.",
+      "ttsText": "Hi, this is the school office. Jonathan's daughter Maayan isn't feeling well — nothing serious, but she should be picked up early today, by 2 PM.",
+      "delivery": null,
+      "file": "audio/school/01_school.mp3"
+    },
+    {
+      "scenario": "school",
+      "index": 3,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "I'm flagging this to Jonathan right now as urgent. To confirm: pickup by 2:00 PM today from the main office?",
+      "ttsText": "I'm flagging this to Jonathan right now as urgent. To confirm: pickup by 2:00 PM today from the main office?",
+      "delivery": null,
+      "file": "audio/school/03_ai.mp3"
+    },
+    {
+      "scenario": "school",
+      "index": 4,
+      "who": "caller",
+      "character": "School office",
+      "voice": "SCHOOL",
+      "lang": "en",
+      "text": "Yes, the main office. She's resting in the nurse's room until then.",
+      "ttsText": "Yes, the main office. She's resting in the nurse's room until then.",
+      "delivery": null,
+      "file": "audio/school/04_school.mp3"
+    },
+    {
+      "scenario": "school",
+      "index": 5,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "Got it. Jonathan has been notified, and he or his wife Sarah will be there by 2:00. Please call back immediately if anything changes.",
+      "ttsText": "Got it. Jonathan has been notified, and he or his wife Sarah will be there by 2:00. Please call back immediately if anything changes.",
+      "delivery": null,
+      "file": "audio/school/05_ai.mp3"
+    },
+    {
+      "scenario": "school",
+      "index": 6,
+      "who": "caller",
+      "character": "School office",
+      "voice": "SCHOOL",
+      "lang": "en",
+      "text": "Will do, thank you so much.",
+      "ttsText": "Will do, thank you so much.",
+      "delivery": null,
+      "file": "audio/school/06_school.mp3"
+    },
+    {
+      "scenario": "insurance",
+      "index": 0,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "Hi, this is Stagwell, Jonathan's assistant. What's this regarding?",
+      "ttsText": "Hi, this is Stagwell, Jonathan's assistant. What's this regarding?",
+      "delivery": null,
+      "file": "audio/insurance/00_ai.mp3"
+    },
+    {
+      "scenario": "insurance",
+      "index": 1,
+      "who": "caller",
+      "character": "Dana",
+      "voice": "DANA",
+      "lang": "en",
+      "text": "Good afternoon! This is Dana from ClearCover Insurance. We're reaching out because drivers in Jonathan's area are overpaying significantly on car insurance.",
+      "ttsText": "Good afternoon! This is Dana from ClearCover Insurance. We're reaching out because drivers in Jonathan's area are overpaying significantly on car insurance.",
+      "delivery": null,
+      "file": "audio/insurance/01_dana.mp3"
+    },
+    {
+      "scenario": "insurance",
+      "index": 3,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "He doesn't take sales calls, but his policy is up for renewal soon, so let's see if this is worth his time. What exactly are you offering?",
+      "ttsText": "He doesn't take sales calls, but his policy is up for renewal soon, so let's see if this is worth his time. What exactly are you offering?",
+      "delivery": null,
+      "file": "audio/insurance/03_ai.mp3"
+    },
+    {
+      "scenario": "insurance",
+      "index": 4,
+      "who": "caller",
+      "character": "Dana",
+      "voice": "DANA",
+      "lang": "en",
+      "text": "Full coverage on both vehicles for $186 a month — most families we move over are paying $400 or more for the same coverage.",
+      "ttsText": "Full coverage on both vehicles for one hundred eighty-six dollars a month — most families we move over are paying four hundred dollars or more for the same coverage.",
+      "delivery": null,
+      "file": "audio/insurance/04_dana.mp3"
+    },
+    {
+      "scenario": "insurance",
+      "index": 6,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "That's a genuinely competitive rate. Is ClearCover licensed in his state, and is that locked in or a teaser rate?",
+      "ttsText": "That's a genuinely competitive rate. Is ClearCover licensed in his state, and is that locked in or a teaser rate?",
+      "delivery": null,
+      "file": "audio/insurance/06_ai.mp3"
+    },
+    {
+      "scenario": "insurance",
+      "index": 7,
+      "who": "caller",
+      "character": "Dana",
+      "voice": "DANA",
+      "lang": "en",
+      "text": "Fully licensed, and the rate is locked for 12 months — no fees. The quote reference is CC-4471, valid 30 days, details at clearcover.com/quote.",
+      "ttsText": "Fully licensed, and the rate is locked for twelve months — no fees. The quote reference is C-C four-four-seven-one, valid thirty days, details at clearcover dot com slash quote.",
+      "delivery": null,
+      "file": "audio/insurance/07_dana.mp3"
+    },
+    {
+      "scenario": "insurance",
+      "index": 8,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "Wonderful. Thank you for your time, Dana — this looks like a strong offer, and I'll recommend Jonathan review it before his renewal. He has everything he needs to follow up. Have a great day.",
+      "ttsText": "Wonderful. Thank you for your time, Dana — this looks like a strong offer, and I'll recommend Jonathan review it before his renewal. He has everything he needs to follow up. Have a great day.",
+      "delivery": null,
+      "file": "audio/insurance/08_ai.mp3"
+    },
+    {
+      "scenario": "insurance",
+      "index": 9,
+      "who": "caller",
+      "character": "Dana",
+      "voice": "DANA",
+      "lang": "en",
+      "text": "Thank you! We hope to hear from him.",
+      "ttsText": "Thank you! We hope to hear from him.",
+      "delivery": null,
+      "file": "audio/insurance/09_dana.mp3"
+    },
+    {
+      "scenario": "wrongnumber",
+      "index": 0,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "Hi, you've reached Jonathan's assistant. Who's calling?",
+      "ttsText": "Hi, you've reached Jonathan's assistant. Who's calling?",
+      "delivery": null,
+      "file": "audio/wrongnumber/00_ai.mp3"
+    },
+    {
+      "scenario": "wrongnumber",
+      "index": 1,
+      "who": "caller",
+      "character": "Tio Ernesto",
+      "voice": "ERNESTO",
+      "lang": "es",
+      "text": "Hello? Is Marisol there? It's her uncle Ernesto — I'm calling from the airport.",
+      "ttsText": "¿Aló? ¿Está Marisol? Soy su tío Ernesto — la estoy llamando desde el aeropuerto.",
+      "delivery": "Older man, slightly flustered, calling from a noisy airport.",
+      "file": "audio/wrongnumber/01_ernesto.mp3"
+    },
+    {
+      "scenario": "wrongnumber",
+      "index": 3,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "es",
+      "text": "Hi, I think there's been a mix-up. There's no Marisol here — this is Jonathan's number. You've probably dialed a wrong number.",
+      "ttsText": "Hola, creo que hubo una equivocación. Aquí no hay ninguna Marisol — este es el número de Jonathan. Es probable que haya marcado un número equivocado.",
+      "delivery": null,
+      "file": "audio/wrongnumber/03_ai.mp3"
+    },
+    {
+      "scenario": "wrongnumber",
+      "index": 4,
+      "who": "caller",
+      "character": "Tio Ernesto",
+      "voice": "ERNESTO",
+      "lang": "es",
+      "text": "Oh, I'm so sorry for the trouble. I'll double-check the number. Have a great day!",
+      "ttsText": "Ay, perdón, disculpe la molestia. Voy a revisar el número. ¡Que tenga buen día!",
+      "delivery": "Embarrassed, apologetic, friendly.",
+      "file": "audio/wrongnumber/04_ernesto.mp3"
+    },
+    {
+      "scenario": "wrongnumber",
+      "index": 5,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "es",
+      "text": "No problem at all, don't worry. Good luck finding Marisol — and safe travels!",
+      "ttsText": "No hay problema, no se preocupe. ¡Suerte encontrando a Marisol, y buen viaje!",
+      "delivery": null,
+      "file": "audio/wrongnumber/05_ai.mp3"
+    },
+    {
+      "scenario": "wife",
+      "index": 0,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "Hi Sarah! Jonathan's heads-down right now — can I take a message, or is it urgent?",
+      "ttsText": "Hi Sarah! Jonathan's heads-down right now — can I take a message, or is it urgent?",
+      "delivery": null,
+      "file": "audio/wife/00_ai.mp3"
+    },
+    {
+      "scenario": "wife",
+      "index": 1,
+      "who": "caller",
+      "character": "Sarah",
+      "voice": "SARAH",
+      "lang": "en",
+      "text": "Hi! No, I need to talk to him right now — it's about dinner and it can't wait.",
+      "ttsText": "Hi! No, I need to talk to him right now — it's about dinner and it can't wait.",
+      "delivery": null,
+      "file": "audio/wife/01_sarah.mp3"
+    },
+    {
+      "scenario": "wife",
+      "index": 3,
+      "who": "ai",
+      "character": "Stagwell",
+      "voice": "AI",
+      "lang": "en",
+      "text": "Of course — I'm alerting him right now. Stay on the line with me, this will just take a moment.",
+      "ttsText": "Of course — I'm alerting him right now. Stay on the line with me, this will just take a moment.",
+      "delivery": null,
+      "file": "audio/wife/03_ai.mp3"
+    },
+    {
+      "scenario": "wife",
+      "index": 6,
+      "who": "user",
+      "character": "Jonathan",
+      "voice": "JONATHAN",
+      "lang": "en",
+      "text": "Hey love, I'm here — what's going on with dinner?",
+      "ttsText": "Hey love, I'm here — what's going on with dinner?",
+      "delivery": "Warm, relaxed husband just stepping in; lightly out of breath.",
+      "file": "audio/wife/06_jonathan.mp3"
+    },
+    {
+      "scenario": "wife",
+      "index": 7,
+      "who": "caller",
+      "character": "Sarah",
+      "voice": "SARAH",
+      "lang": "en",
+      "text": "The Goldbergs can do tonight instead of Thursday. Should I tell them yes?",
+      "ttsText": "The Goldbergs can do tonight instead of Thursday. Should I tell them yes?",
+      "delivery": null,
+      "file": "audio/wife/07_sarah.mp3"
+    },
+    {
+      "scenario": "wife",
+      "index": 8,
+      "who": "user",
+      "character": "Jonathan",
+      "voice": "JONATHAN",
+      "lang": "en",
+      "text": "Yes, definitely — tell them 7:00. I'll pick up wine on the way home.",
+      "ttsText": "Yes, definitely — tell them 7:00. I'll pick up wine on the way home.",
+      "delivery": "Decisive, affectionate.",
+      "file": "audio/wife/08_jonathan.mp3"
+    }
+  ]
+}
