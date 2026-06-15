@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import voiceManifest from "../voice-manifest.json";
 
 /* ============ STAGWELL — AI Voice Assistant Demo ============ */
 
@@ -13,6 +14,42 @@ const MUTED = "#7C84A3";
 const BUBBLE = "#EDEFF6";
 
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+
+/* ---------------- Voice audio playback (xAI-generated) ---------------- */
+// scenarioId -> { transcriptIndex -> "/audio/..." }, built from voice-manifest.json
+const AUDIO_BY_SCENARIO = (() => {
+  const m = {};
+  for (const ln of voiceManifest.lines) {
+    (m[ln.scenario] || (m[ln.scenario] = {}))[ln.index] = "/" + ln.file;
+  }
+  return m;
+})();
+const audioSrcFor = (scenarioId, idx) =>
+  (idx != null && AUDIO_BY_SCENARIO[scenarioId] && AUDIO_BY_SCENARIO[scenarioId][idx]) || null;
+
+// One shared <audio> element so starting a new clip always interrupts the previous.
+let _voiceEl = null;
+function voiceEl() {
+  if (!_voiceEl && typeof Audio !== "undefined") {
+    _voiceEl = new Audio();
+    _voiceEl.preload = "auto";
+  }
+  return _voiceEl;
+}
+
+/* Small round play / stop button shown on each spoken bubble. */
+function PlayLineButton({ src, playing, onPlay, onStop }) {
+  if (!src) return null;
+  return (
+    <button
+      onClick={(e) => { e.stopPropagation(); playing ? onStop() : onPlay(); }}
+      aria-label={playing ? "Stop this line" : "Play this line"}
+      style={{ fontFamily: FONT, cursor: "pointer", flex: "0 0 auto", width: 22, height: 22, borderRadius: "50%", lineHeight: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 10, padding: 0, border: "1px solid #C9D2EA", background: playing ? CORAL : "#EEF2FB", color: playing ? "#fff" : INK }}
+    >
+      {playing ? "■" : "▶"}
+    </button>
+  );
+}
 
 /* ---------------- Scenario scripts ---------------- */
 export const SCENARIOS = [
@@ -1162,7 +1199,10 @@ export function LiveCall({ scenario, aiName, callMe, onDone }) {
   const [ended, setEnded] = useState(false);
   const [paused, setPaused] = useState(false);
   const [confirmJoin, setConfirmJoin] = useState(false);
-  const [script, setScript] = useState(() => [...scenario.transcript]);
+  const [script, setScript] = useState(() => scenario.transcript.map((l, _idx) => ({ ...l, _idx })));
+  const [playIdx, setPlayIdx] = useState(null);     // transcript index of the clip currently playing
+  const [convoPlaying, setConvoPlaying] = useState(false);
+  const seqTimer = useRef(null);
   const shownRef = useRef(0);
   useEffect(() => { shownRef.current = shown; }, [shown]);
   const inject = (msg) => {
@@ -1223,6 +1263,54 @@ export function LiveCall({ scenario, aiName, callMe, onDone }) {
     setTimeout(() => setPaused(false), 1200);
   };
 
+  const stopVoice = useCallback(() => {
+    const a = voiceEl();
+    if (a) { a.pause(); a.onended = null; try { a.currentTime = 0; } catch (e) {} }
+    if (seqTimer.current) { clearTimeout(seqTimer.current); seqTimer.current = null; }
+    setConvoPlaying(false);
+    setPlayIdx(null);
+  }, []);
+
+  const playLine = useCallback((idx) => {
+    const src = audioSrcFor(scenario.id, idx);
+    if (!src) return;
+    stopVoice();
+    const a = voiceEl();
+    if (!a) return;
+    a.src = src;
+    a.onended = () => setPlayIdx(null);
+    setPlayIdx(idx);
+    a.play().catch(() => setPlayIdx(null));
+  }, [scenario.id, stopVoice]);
+
+  const playConversation = useCallback(() => {
+    // Reveal the whole transcript and stop the auto-typer so playback runs clean.
+    setPaused(true);
+    setTyping(false);
+    setShown(script.length);
+    const order = scenario.transcript
+      .map((l, idx) => idx)
+      .filter((idx) => audioSrcFor(scenario.id, idx));
+    if (!order.length) return;
+    const a = voiceEl();
+    if (!a) return;
+    if (seqTimer.current) { clearTimeout(seqTimer.current); seqTimer.current = null; }
+    setConvoPlaying(true);
+    let p = 0;
+    const step = () => {
+      if (p >= order.length) { setConvoPlaying(false); setPlayIdx(null); return; }
+      const idx = order[p];
+      a.src = audioSrcFor(scenario.id, idx);
+      setPlayIdx(idx);
+      a.onended = () => { p += 1; seqTimer.current = setTimeout(step, 500); };
+      a.play().catch(() => { setConvoPlaying(false); setPlayIdx(null); });
+    };
+    step();
+  }, [scenario.id, script.length]);
+
+  // Stop audio when the call unmounts or the scenario changes.
+  useEffect(() => stopVoice, [stopVoice, scenario.id]);
+
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
   }, [shown, typing]);
@@ -1246,19 +1334,33 @@ export function LiveCall({ scenario, aiName, callMe, onDone }) {
 
       <div ref={scrollRef} style={{ flex: 1, overflowY: "auto", padding: "18px 18px 8px", display: "flex", flexDirection: "column", gap: 10 }}>
         <div style={{ textAlign: "center", fontSize: 12, color: MUTED, marginBottom: 4 }}>{`Live transcript · ${aiName} answers as your assistant`}</div>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 6 }}>
+          <button
+            onClick={() => (convoPlaying ? stopVoice() : playConversation())}
+            aria-label={convoPlaying ? "Stop conversation playback" : "Play conversation"}
+            style={{ fontFamily: FONT, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 7, background: convoPlaying ? "#FDECEC" : "#fff", border: `1.5px solid ${convoPlaying ? "#F8C9CB" : "#D9E0F0"}`, color: convoPlaying ? CORAL_DEEP : INK, fontSize: 13, fontWeight: 700, padding: "7px 14px", borderRadius: 100, boxShadow: "0 2px 8px rgba(16,23,58,.06)" }}
+          >
+            <span style={{ fontSize: 12 }}>{convoPlaying ? "■" : "▶"}</span>
+            {convoPlaying ? "Stop" : "Play conversation"}
+          </button>
+        </div>
         {script.slice(0, shown).map((l, i) =>
           l.who === "sys" ? (
             <div key={i} style={{ alignSelf: "center", background: "#EBEFFA", color: INK_SOFT, fontSize: 12.5, fontWeight: 600, padding: "7px 14px", borderRadius: 100, animation: "stagIn .3s ease", textAlign: "center", maxWidth: "90%" }}>
               {personalize(l.text, callMe, aiName)}
             </div>
           ) : l.original ? (
-            <TranslatedBubble key={i} line={l} callMe={callMe} aiName={aiName} />
+            <TranslatedBubble key={i} line={l} callMe={callMe} aiName={aiName} audioSrc={audioSrcFor(scenario.id, l._idx)} playing={playIdx === l._idx} onPlay={() => playLine(l._idx)} onStop={stopVoice} />
           ) : (
             <div key={i} style={{ alignSelf: l.who !== "caller" ? "flex-end" : "flex-start", maxWidth: "82%", animation: "stagIn .3s ease" }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: l.who === "user" ? CORAL_DEEP : MUTED, margin: l.who !== "caller" ? "0 12px 4px 0" : "0 0 4px 12px", textAlign: l.who !== "caller" ? "right" : "left", letterSpacing: 0.3 }}>
-                {l.who === "ai" ? aiName.toUpperCase() : l.who === "user" ? `${callMe.toUpperCase()} (YOU)` : "CALLER"}
+              <div style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: l.who !== "caller" ? "flex-end" : "flex-start", margin: l.who !== "caller" ? "0 12px 4px 0" : "0 0 4px 12px" }}>
+                {l.who !== "caller" && <PlayLineButton src={audioSrcFor(scenario.id, l._idx)} playing={playIdx === l._idx} onPlay={() => playLine(l._idx)} onStop={stopVoice} />}
+                <div style={{ fontSize: 11, fontWeight: 700, color: l.who === "user" ? CORAL_DEEP : MUTED, textAlign: l.who !== "caller" ? "right" : "left", letterSpacing: 0.3 }}>
+                  {l.who === "ai" ? aiName.toUpperCase() : l.who === "user" ? `${callMe.toUpperCase()} (YOU)` : "CALLER"}
+                </div>
+                {l.who === "caller" && <PlayLineButton src={audioSrcFor(scenario.id, l._idx)} playing={playIdx === l._idx} onPlay={() => playLine(l._idx)} onStop={stopVoice} />}
               </div>
-              <div style={{ background: l.who === "ai" ? `linear-gradient(150deg, ${INK_SOFT}, ${INK})` : l.who === "user" ? `linear-gradient(150deg, #FF8A7A, ${CORAL_DEEP})` : "#fff", color: l.who !== "caller" ? "#fff" : INK, fontSize: 15, lineHeight: 1.5, padding: "12px 16px", borderRadius: l.who !== "caller" ? "20px 20px 6px 20px" : "20px 20px 20px 6px", border: l.who !== "caller" ? "none" : "1.5px solid #EAEDF6", boxShadow: l.who === "ai" ? "0 4px 14px rgba(16,23,58,.22)" : l.who === "user" ? "0 4px 14px rgba(224,69,80,.3)" : "0 2px 10px rgba(16,23,58,.05)" }}>
+              <div style={{ outline: playIdx === l._idx ? `2px solid ${CORAL}` : "2px solid transparent", outlineOffset: 2, transition: "outline-color .15s ease", background: l.who === "ai" ? `linear-gradient(150deg, ${INK_SOFT}, ${INK})` : l.who === "user" ? `linear-gradient(150deg, #FF8A7A, ${CORAL_DEEP})` : "#fff", color: l.who !== "caller" ? "#fff" : INK, fontSize: 15, lineHeight: 1.5, padding: "12px 16px", borderRadius: l.who !== "caller" ? "20px 20px 6px 20px" : "20px 20px 20px 6px", border: l.who !== "caller" ? "none" : "1.5px solid #EAEDF6", boxShadow: l.who === "ai" ? "0 4px 14px rgba(16,23,58,.22)" : l.who === "user" ? "0 4px 14px rgba(224,69,80,.3)" : "0 2px 10px rgba(16,23,58,.05)" }}>
                 {personalize(l.text, callMe, aiName)}
               </div>
             </div>
@@ -1306,7 +1408,7 @@ export function LiveCall({ scenario, aiName, callMe, onDone }) {
 
 
 /* ---------- Auto-translating bubble (shows original, fades to English) ---------- */
-function TranslatedBubble({ line, callMe, aiName }) {
+function TranslatedBubble({ line, callMe, aiName, audioSrc, playing, onPlay, onStop }) {
   const isAi = line.who === "ai";
   const [translated, setTranslated] = useState(false);
   const [showOrig, setShowOrig] = useState(false);
@@ -1319,10 +1421,14 @@ function TranslatedBubble({ line, callMe, aiName }) {
   const subtle = isAi ? "rgba(255,255,255,.55)" : "#9AA2BE";
   return (
     <div style={{ alignSelf: isAi ? "flex-end" : "flex-start", maxWidth: "82%", animation: "stagIn .3s ease" }}>
-      <div style={{ fontSize: 11, fontWeight: 700, color: MUTED, margin: isAi ? "0 12px 4px 0" : "0 0 4px 12px", textAlign: isAi ? "right" : "left", letterSpacing: 0.3 }}>
-        {isAi ? aiName.toUpperCase() : "CALLER"}
+      <div style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: isAi ? "flex-end" : "flex-start", margin: isAi ? "0 12px 4px 0" : "0 0 4px 12px" }}>
+        {isAi && <PlayLineButton src={audioSrc} playing={playing} onPlay={onPlay} onStop={onStop} />}
+        <div style={{ fontSize: 11, fontWeight: 700, color: MUTED, textAlign: isAi ? "right" : "left", letterSpacing: 0.3 }}>
+          {isAi ? aiName.toUpperCase() : "CALLER"}
+        </div>
+        {!isAi && <PlayLineButton src={audioSrc} playing={playing} onPlay={onPlay} onStop={onStop} />}
       </div>
-      <div style={{ background: isAi ? `linear-gradient(150deg, ${INK_SOFT}, ${INK})` : "#fff", color: isAi ? "#fff" : INK, fontSize: 15, lineHeight: 1.5, padding: "12px 16px", borderRadius: isAi ? "20px 20px 6px 20px" : "20px 20px 20px 6px", border: isAi ? "none" : "1.5px solid #EAEDF6", boxShadow: isAi ? "0 4px 14px rgba(16,23,58,.22)" : "0 2px 10px rgba(16,23,58,.05)" }}>
+      <div style={{ outline: playing ? `2px solid ${CORAL}` : "2px solid transparent", outlineOffset: 2, transition: "outline-color .15s ease", background: isAi ? `linear-gradient(150deg, ${INK_SOFT}, ${INK})` : "#fff", color: isAi ? "#fff" : INK, fontSize: 15, lineHeight: 1.5, padding: "12px 16px", borderRadius: isAi ? "20px 20px 6px 20px" : "20px 20px 20px 6px", border: isAi ? "none" : "1.5px solid #EAEDF6", boxShadow: isAi ? "0 4px 14px rgba(16,23,58,.22)" : "0 2px 10px rgba(16,23,58,.05)" }}>
         <span key={showingOriginal ? "o" : "t"} style={{ display: "block", animation: "stagFade .6s ease" }}>
           {personalize(txt, callMe, aiName)}
         </span>

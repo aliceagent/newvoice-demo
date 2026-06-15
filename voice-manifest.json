@@ -8,56 +8,128 @@
       "langs": [
         "en",
         "es"
-      ]
+      ],
+      "xaiVoiceId": "eve",
+      "settings": {
+        "speed": 1.0,
+        "model": "grok TTS (/v1/tts)",
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "bit_rate": 128000,
+        "loudness": "-16 LUFS"
+      }
     },
     "DANIELS": {
       "character": "Officer Daniels (scammer)",
       "gender": "male",
       "langs": [
         "en"
-      ]
+      ],
+      "xaiVoiceId": "96819d0bd28d",
+      "settings": {
+        "speed": 1.05,
+        "model": "grok TTS (/v1/tts)",
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "bit_rate": 128000,
+        "loudness": "-16 LUFS"
+      }
     },
     "RIVKA": {
       "character": "Rivka (Dr. Shapiro front desk)",
       "gender": "female",
       "langs": [
         "en"
-      ]
+      ],
+      "xaiVoiceId": "79f3a8b96d43",
+      "settings": {
+        "speed": 1.06,
+        "model": "grok TTS (/v1/tts)",
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "bit_rate": 128000,
+        "loudness": "-16 LUFS"
+      }
     },
     "SCHOOL": {
       "character": "School office",
       "gender": "male",
       "langs": [
         "en"
-      ]
+      ],
+      "xaiVoiceId": "leo",
+      "settings": {
+        "speed": 0.98,
+        "model": "grok TTS (/v1/tts)",
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "bit_rate": 128000,
+        "loudness": "-16 LUFS"
+      }
     },
     "DANA": {
       "character": "Dana (ClearCover sales)",
       "gender": "female",
       "langs": [
         "en"
-      ]
+      ],
+      "xaiVoiceId": "f8cf5c2c78d4",
+      "settings": {
+        "speed": 1.12,
+        "model": "grok TTS (/v1/tts)",
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "bit_rate": 128000,
+        "loudness": "-16 LUFS"
+      }
     },
     "ERNESTO": {
       "character": "Tio Ernesto (wrong number)",
       "gender": "male",
       "langs": [
         "es"
-      ]
+      ],
+      "xaiVoiceId": "yis75yfp",
+      "settings": {
+        "speed": 0.96,
+        "model": "grok TTS (/v1/tts)",
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "bit_rate": 128000,
+        "loudness": "-16 LUFS"
+      }
     },
     "SARAH": {
       "character": "Sarah (wife)",
       "gender": "female",
       "langs": [
         "en"
-      ]
+      ],
+      "xaiVoiceId": "ara",
+      "settings": {
+        "speed": 1.0,
+        "model": "grok TTS (/v1/tts)",
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "bit_rate": 128000,
+        "loudness": "-16 LUFS"
+      }
     },
     "JONATHAN": {
       "character": "Jonathan (the user)",
       "gender": "male",
       "langs": [
         "en"
-      ]
+      ],
+      "xaiVoiceId": "78a495fdbb39",
+      "settings": {
+        "speed": 1.0,
+        "model": "grok TTS (/v1/tts)",
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "bit_rate": 128000,
+        "loudness": "-16 LUFS"
+      }
     }
   },
   "lines": [
